@@ -40,7 +40,7 @@ def test_context(tmp_path, monkeypatch):
     )
     Base.metadata.create_all(bind=test_engine)
 
-    # Seed minimal fictional records strictly inside the temp test database.
+    # Seed minimal test records.
     db = TestSessionLocal()
     try:
         profile = Profile(
@@ -145,7 +145,6 @@ def test_constituency_and_analytics_public_aggregates(test_context):
     client = test_context["client"]
     ward_a_id = test_context["ward_a_id"]
 
-    # Public constituency summary
     const_res = client.get("/api/constituency")
     assert const_res.status_code == 200
     const_data = const_res.json()
@@ -163,7 +162,6 @@ def test_constituency_and_analytics_public_aggregates(test_context):
     for forbidden in ("citizen_name", "mobile", "client_request_id", "Aarav Test", "9000000001"):
         assert forbidden not in const_text
 
-    # Public overall analytics
     analytics_res = client.get("/api/analytics")
     assert analytics_res.status_code == 200
     analytics = analytics_res.json()
@@ -185,7 +183,6 @@ def test_constituency_and_analytics_public_aggregates(test_context):
     for forbidden in ("citizen_name", "mobile", "client_request_id", "Meera Test", "9000000002"):
         assert forbidden not in analytics_text
 
-    # Ward-specific analytics and nonexistent ward 404
     ward_res = client.get(f"/api/analytics?ward_id={ward_a_id}")
     assert ward_res.status_code == 200
     assert ward_res.json()["ward_name"] == "Test Ward A"
@@ -210,7 +207,6 @@ def test_grievance_creation_duplicate_prevention_and_validation(test_context):
         "client_request_id": "test-unique-req-123",
     }
 
-    # Valid creation returns 201 with Pending default status
     create_res = client.post("/api/grievances", json=payload, headers=coord_headers)
     assert create_res.status_code == 201
     created = create_res.json()
@@ -218,16 +214,13 @@ def test_grievance_creation_duplicate_prevention_and_validation(test_context):
     assert created["ward_name"] == "Test Ward A"
     assert created["client_request_id"] == "test-unique-req-123"
 
-    # Duplicate client_request_id returns 409 Conflict
     dup_res = client.post("/api/grievances", json=payload, headers=coord_headers)
     assert dup_res.status_code == 409
 
-    # Only one new record was persisted (2 seeded + 1 created = 3)
     list_res = client.get("/api/grievances", headers=coord_headers)
     assert list_res.status_code == 200
     assert list_res.json()["total"] == 3
 
-    # Invalid mobile number returns 400 Bad Request
     bad_payload = {
         **payload,
         "mobile": "12345",
@@ -236,7 +229,6 @@ def test_grievance_creation_duplicate_prevention_and_validation(test_context):
     bad_res = client.post("/api/grievances", json=bad_payload, headers=coord_headers)
     assert bad_res.status_code == 400
 
-    # Confirm invalid request did not create a record
     list_after_bad = client.get("/api/grievances", headers=coord_headers)
     assert list_after_bad.json()["total"] == 3
 
@@ -246,25 +238,21 @@ def test_authentication_and_role_based_access(test_context):
     ward_a_id = test_context["ward_a_id"]
     pending_id = test_context["pending_grievance_id"]
 
-    # Unauthenticated access to private grievance endpoint returns 401
     unauth_res = client.get("/api/grievances")
     assert unauth_res.status_code == 401
     assert unauth_res.headers.get("www-authenticate", "").lower() == "bearer"
 
-    # Invalid login credentials return 401
     bad_login = client.post(
         "/api/login",
         json={"username": TEST_COORD_USERNAME, "password": "wrong-password"},
     )
     assert bad_login.status_code == 401
 
-    # Viewer can read grievances
     viewer_headers = _login_headers(client, TEST_VIEWER_USERNAME, TEST_VIEWER_PASSWORD)
     viewer_get = client.get("/api/grievances", headers=viewer_headers)
     assert viewer_get.status_code == 200
     assert viewer_get.json()["total"] == 2
 
-    # Viewer receives 403 on create and status update
     viewer_create = client.post(
         "/api/grievances",
         json={
@@ -287,7 +275,6 @@ def test_authentication_and_role_based_access(test_context):
     )
     assert viewer_patch.status_code == 403
 
-    # Coordinator can update grievance status and change is persisted
     coord_headers = _login_headers(client, TEST_COORD_USERNAME, TEST_COORD_PASSWORD)
     patch_res = client.patch(
         f"/api/grievances/{pending_id}/status",

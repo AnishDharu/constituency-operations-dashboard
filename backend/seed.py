@@ -1,9 +1,4 @@
-"""
-Repeatable seed script for the Constituency Operations database.
-
-All ward counts, citizens, mobile numbers, and grievances below are
-fictional demonstration data created strictly for assessment purposes.
-"""
+"""Repeatable seed script with fictional demonstration data."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -47,17 +42,14 @@ WARDS_DATA = [
 # 12 predefined fictional grievances (4 per ward) with deterministic client_request_id values
 # Allowed categories: Roads, Water Supply, Garbage, Electricity
 GRIEVANCES_DATA = [
-    # Shivajinagar Central
     ("seed-grv-001", "Shivajinagar Central", "Aarav Kulkarni", "9000000101", "Water Supply", "Negative", "Low water pressure during morning supply hours.", "Pending", 12),
     ("seed-grv-002", "Shivajinagar Central", "Meera Deshmukh", "9000000102", "Roads", "Positive", "Pothole patching near bus stop completed promptly.", "Resolved", 11),
     ("seed-grv-003", "Shivajinagar Central", "Rohan Joshi", "9000000103", "Electricity", "Neutral", "Streetlight replacement requested and closed.", "Resolved", 10),
     ("seed-grv-004", "Shivajinagar Central", "Sneha Patil", "9000000104", "Garbage", "Negative", "Garbage collection missed on Lane 4 yesterday.", "Pending", 9),
-    # Model Colony
     ("seed-grv-005", "Model Colony", "Ananya Chitale", "9000000201", "Water Supply", "Positive", "Pipeline leak fixed within two days of follow-up.", "Resolved", 8),
     ("seed-grv-006", "Model Colony", "Kunal Bhosale", "9000000202", "Electricity", "Negative", "Frequent flickering streetlights near park gate.", "Pending", 7),
     ("seed-grv-007", "Model Colony", "Priya Oak", "9000000203", "Roads", "Neutral", "Loose road patch near junction needs resurfacing.", "Pending", 6),
     ("seed-grv-008", "Model Colony", "Siddhant Apte", "9000000204", "Garbage", "Positive", "Community waste bin cleared on schedule this week.", "Resolved", 5),
-    # Gokhalenagar
     ("seed-grv-009", "Gokhalenagar", "Pranav Shinde", "9000000301", "Water Supply", "Neutral", "Evening water supply timing variation reported.", "Pending", 4),
     ("seed-grv-010", "Gokhalenagar", "Kavita Pawar", "9000000302", "Garbage", "Negative", "Overflowing dry-waste bin near corner square.", "Pending", 3),
     ("seed-grv-011", "Gokhalenagar", "Nikhil More", "9000000303", "Electricity", "Positive", "Voltage fluctuation issue resolved by team.", "Resolved", 2),
@@ -95,7 +87,6 @@ def seed():
     now = datetime.now(timezone.utc)
 
     try:
-        # 1. Profile
         profile = (
             db.query(Profile)
             .filter_by(leader_name=PROFILE_DATA["leader_name"])
@@ -108,7 +99,6 @@ def seed():
             db.flush()
             profile_inserted = 1
 
-        # 2. Wards
         wards_by_name = {}
         wards_inserted = 0
         for ward_data in WARDS_DATA:
@@ -120,7 +110,7 @@ def seed():
                 wards_inserted += 1
             wards_by_name[ward.name] = ward
 
-        # 3. Grievances (deduplicated by client_request_id)
+        # Deduplicate grievances by client_request_id
         grievances_inserted = 0
         for (
             client_request_id,
@@ -154,7 +144,7 @@ def seed():
                 )
                 grievances_inserted += 1
 
-        # 4. Demo users (deduplicated by username)
+        # Deduplicate users by username
         users_inserted = 0
         for username, plain_password, role in get_seed_users():
             existing_user = db.query(User).filter_by(username=username).first()

@@ -59,7 +59,7 @@ export default function GrievancesPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [draftExists, setDraftExists] = useState(() => hasSavedDraft(username));
 
-  // Fetch ward dropdown options from the public constituency endpoint.
+  // Load ward options from the public endpoint.
   useEffect(() => {
     const controller = new AbortController();
 

@@ -23,13 +23,13 @@ CORS_ORIGINS = [
     if origin.strip()
 ]
 
-# Demonstration seed credentials (loaded from environment variables, never hardcoded)
+# Seed script demo credentials
 DEMO_COORDINATOR_USERNAME = os.getenv("DEMO_COORDINATOR_USERNAME", "").strip()
 DEMO_COORDINATOR_PASSWORD = os.getenv("DEMO_COORDINATOR_PASSWORD", "")
 DEMO_VIEWER_USERNAME = os.getenv("DEMO_VIEWER_USERNAME", "").strip()
 DEMO_VIEWER_PASSWORD = os.getenv("DEMO_VIEWER_PASSWORD", "")
 
-# JWT configuration (loaded from environment variables, never hardcoded)
+# JWT configuration
 JWT_SECRET = os.getenv("JWT_SECRET", "").strip()
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_MINUTES = int(os.getenv("JWT_EXPIRATION_MINUTES", "60"))
