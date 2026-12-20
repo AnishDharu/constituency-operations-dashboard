@@ -1,6 +1,6 @@
 # Constituency Operations Dashboard & Field Grievance API
 
-[Live Dashboard](https://constituency-frontend.vercel.app/dashboard) | [Analytics](https://constituency-frontend.vercel.app/analytics) | [Login](https://constituency-frontend.vercel.app/login)
+[Live Demo](https://constituency-operations.vercel.app) | [Dashboard](https://constituency-operations.vercel.app/dashboard) | [Analytics](https://constituency-operations.vercel.app/analytics) | [Login](https://constituency-operations.vercel.app/login)
 
 A full-stack web application developed for Siddharth Shirole's Shivajinagar Constituency, Pune. The application provides a public dashboard for monitoring constituency statistics, voter outreach and ward-level analytics, along with an authenticated grievance management system for field coordinators.
 
@@ -320,7 +320,7 @@ Configure the following environment variables in the backend Vercel project.
 DATABASE_URL=your_neon_connection_string
 JWT_SECRET=your_production_jwt_secret
 JWT_EXPIRATION_MINUTES=60
-CORS_ORIGINS=https://constituency-frontend.vercel.app
+CORS_ORIGINS=https://constituency-operations.vercel.app
 ```
 
 ### Database — Neon PostgreSQL
