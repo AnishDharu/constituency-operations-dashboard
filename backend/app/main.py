@@ -10,12 +10,15 @@ from app.config import CORS_ORIGINS
 from app.controllers.auth_controller import router as auth_router
 from app.controllers.constituency_controller import router as constituency_router
 from app.controllers.grievance_controller import router as grievance_router
-from app.database import Base, engine
+from app.database import Base, engine, is_sqlite
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    # Create tables automatically only for local SQLite development.
+    # For PostgreSQL/Neon, run seed.py once explicitly instead of DDL on serverless cold starts.
+    if is_sqlite:
+        Base.metadata.create_all(bind=engine)
     yield
 
 

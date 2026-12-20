@@ -11,8 +11,14 @@ if not DATABASE_URL:
         "DATABASE_URL is not set. Copy backend/.env.example to backend/.env and configure it."
     )
 
+# Neon/Vercel may provide postgres:// or postgresql://; SQLAlchemy needs postgresql+psycopg:// for psycopg 3.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
+
 CORS_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
     if origin.strip()
 ]
