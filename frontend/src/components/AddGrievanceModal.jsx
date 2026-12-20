@@ -292,8 +292,8 @@ export default function AddGrievanceModal({
     >
       <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable my-2 my-sm-3">
         <div className="modal-content">
-          <div className="modal-header py-2 px-3">
-            <h2 className="modal-title h5 fw-bold" id="addGrievanceModalTitle">
+          <div className="modal-header py-2 px-3 border-bottom" style={{ backgroundColor: "#f8fafc" }}>
+            <h2 className="modal-title h6 fw-bold mb-0" id="addGrievanceModalTitle">
               Add Grievance
             </h2>
             <button
@@ -497,7 +497,7 @@ export default function AddGrievanceModal({
               </div>
             </div>
 
-            <div className="modal-footer flex-wrap justify-content-between gap-2 py-2 px-3">
+            <div className="modal-footer flex-wrap justify-content-between gap-2 py-2 px-3" style={{ backgroundColor: "#f8fafc" }}>
               <button
                 type="button"
                 className="btn btn-outline-danger btn-sm"

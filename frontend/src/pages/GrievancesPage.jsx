@@ -21,9 +21,9 @@ function hasSavedDraft(username) {
 }
 
 function getSentimentClass(sentiment) {
-  if (sentiment === "Positive") return "text-bg-success";
-  if (sentiment === "Negative") return "text-bg-danger";
-  return "text-bg-secondary";
+  if (sentiment === "Positive") return "sentiment-badge-positive";
+  if (sentiment === "Negative") return "sentiment-badge-negative";
+  return "sentiment-badge-neutral";
 }
 
 function formatDate(value) {
@@ -349,13 +349,13 @@ export default function GrievancesPage() {
       <div className="app-card overflow-hidden">
         {loading && items.length === 0 ? (
           <div className="d-flex justify-content-center py-5">
-            <div className="spinner-border text-secondary" role="status">
+            <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading grievances...</span>
             </div>
           </div>
         ) : error ? (
-          <div className="p-4">
-            <div className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0">
+          <div className="p-3">
+            <div className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0 py-2 small">
               <span>{error}</span>
               <button
                 type="button"
@@ -367,18 +367,20 @@ export default function GrievancesPage() {
             </div>
           </div>
         ) : items.length === 0 ? (
-          <div className="text-center text-muted py-5 px-3">
-            No matching grievances found.
+          <div className="p-3">
+            <div className="empty-state text-center py-4 small">
+              No matching grievances found.
+            </div>
           </div>
         ) : (
           <div className="table-responsive">
             {loading && (
-              <div className="px-3 py-2 bg-light border-bottom small text-muted">
+              <div className="px-3 py-1 bg-light border-bottom small text-muted">
                 Updating results...
               </div>
             )}
             <table className="table table-sm align-middle mb-0">
-              <thead className="table-light">
+              <thead>
                 <tr>
                   <th>ID</th>
                   <th>Citizen</th>
@@ -455,10 +457,11 @@ export default function GrievancesPage() {
                       </tr>
 
                       {isExpanded && (
-                        <tr className="table-light">
-                          <td colSpan={9} className="py-3">
-                            <div className="small">
-                              <strong>Notes:</strong> {item.notes}
+                        <tr style={{ backgroundColor: "#f8fafc" }}>
+                          <td colSpan={9} className="py-2 px-3">
+                            <div className="small text-secondary">
+                              <strong className="text-dark">Notes:</strong>{" "}
+                              {item.notes}
                             </div>
                           </td>
                         </tr>
@@ -471,7 +474,7 @@ export default function GrievancesPage() {
           </div>
         )}
 
-        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 px-3 border-top bg-light">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 px-3 border-top" style={{ backgroundColor: "#f8fafc" }}>
           <div className="small text-muted">
             Showing {rangeStart}–{rangeEnd} of {total} grievance
             {total === 1 ? "" : "s"}

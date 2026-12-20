@@ -16,14 +16,14 @@ import {
 import { apiRequest } from "../services/api.js";
 
 const STATUS_COLORS = {
-  Resolved: "#198754",
+  Resolved: "#16a34a",
   Pending: "#d97706",
 };
 
 const SENTIMENT_COLORS = {
-  Positive: "#198754",
-  Neutral: "#6c757d",
-  Negative: "#dc3545",
+  Positive: "#16a34a",
+  Neutral: "#64748b",
+  Negative: "#dc2626",
 };
 
 export default function AnalyticsPage() {
@@ -148,7 +148,7 @@ export default function AnalyticsPage() {
 
       {loading && (
         <div className="d-flex justify-content-center py-4">
-          <div className="spinner-border text-secondary" role="status">
+          <div className="spinner-border text-primary" role="status">
             <span className="visually-hidden">Loading...</span>
           </div>
         </div>
@@ -165,9 +165,9 @@ export default function AnalyticsPage() {
           <div className="row g-2 mb-2">
             <div className="col-12 col-sm-4">
               <div className="app-card py-2 px-3 h-100">
-                <div className="small text-muted">Outreach Percentage</div>
-                <div className="d-flex flex-wrap align-items-baseline gap-2">
-                  <span className="kpi-value">
+                <div className="kpi-label">Outreach Percentage</div>
+                <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                  <span className="kpi-value" style={{ color: "#2563eb" }}>
                     {analytics.outreach_percentage.toFixed(2)}%
                   </span>
                   <span className="small text-muted">
@@ -179,9 +179,9 @@ export default function AnalyticsPage() {
             </div>
             <div className="col-6 col-sm-4">
               <div className="app-card kpi-accent-resolved py-2 px-3 h-100">
-                <div className="small text-muted">Resolved</div>
-                <div className="d-flex flex-wrap align-items-baseline gap-2">
-                  <span className="kpi-value text-success">
+                <div className="kpi-label">Resolved</div>
+                <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                  <span className="kpi-value text-resolved">
                     {analytics.resolved_count}
                   </span>
                   <span className="small text-muted">
@@ -192,9 +192,9 @@ export default function AnalyticsPage() {
             </div>
             <div className="col-6 col-sm-4">
               <div className="app-card kpi-accent-pending py-2 px-3 h-100">
-                <div className="small text-muted">Pending</div>
-                <div className="d-flex flex-wrap align-items-baseline gap-2">
-                  <span className="kpi-value" style={{ color: "#d97706" }}>
+                <div className="kpi-label">Pending</div>
+                <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                  <span className="kpi-value text-pending">
                     {analytics.pending_count}
                   </span>
                   <span className="small text-muted">
@@ -208,7 +208,7 @@ export default function AnalyticsPage() {
           <div className="row g-2 mb-2">
             <div className="col-12 col-md-6 col-xl-4">
               <div className="app-card py-2 px-3 h-100">
-                <h2 className="h6 fw-bold mb-1">Resolved vs Pending</h2>
+                <h2 className="section-title mb-1">Resolved vs Pending</h2>
                 {hasGrievances ? (
                   <div className="chart-box">
                     <ResponsiveContainer width="100%" height="100%">
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="text-muted text-center py-4 small">
+                  <div className="empty-state text-center py-4 small">
                     No grievances recorded for this selection.
                   </div>
                 )}
@@ -245,7 +245,7 @@ export default function AnalyticsPage() {
 
             <div className="col-12 col-md-6 col-xl-4">
               <div className="app-card py-2 px-3 h-100">
-                <h2 className="h6 fw-bold mb-1">Sentiment Percentages</h2>
+                <h2 className="section-title mb-1">Sentiment Percentages</h2>
                 {hasGrievances ? (
                   <div className="chart-box">
                     <ResponsiveContainer width="100%" height="100%">
@@ -253,12 +253,16 @@ export default function AnalyticsPage() {
                         data={sentimentData}
                         margin={{ top: 6, right: 8, bottom: -4, left: -16 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                        <CartesianGrid
+                          stroke="#e2e8f0"
+                          strokeDasharray="3 3"
+                          vertical={false}
+                        />
+                        <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#475569" }} />
                         <YAxis
                           domain={[0, 100]}
                           unit="%"
-                          tick={{ fontSize: 11 }}
+                          tick={{ fontSize: 11, fill: "#64748b" }}
                         />
                         <Tooltip formatter={(value) => [`${value}%`, "Share"]} />
                         <Bar dataKey="percentage" radius={[4, 4, 0, 0]}>
@@ -273,7 +277,7 @@ export default function AnalyticsPage() {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="text-muted text-center py-4 small">
+                  <div className="empty-state text-center py-4 small">
                     No sentiment data available.
                   </div>
                 )}
@@ -282,7 +286,7 @@ export default function AnalyticsPage() {
 
             <div className="col-12 col-xl-4">
               <div className="app-card py-2 px-3 h-100">
-                <h2 className="h6 fw-bold mb-1">Top Issues by Category</h2>
+                <h2 className="section-title mb-1">Top Issues by Category</h2>
                 {analytics.top_issues.length > 0 ? (
                   <div className="chart-box">
                     <ResponsiveContainer width="100%" height="100%">
@@ -291,30 +295,34 @@ export default function AnalyticsPage() {
                         layout="vertical"
                         margin={{ top: 4, right: 12, bottom: -4, left: 0 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                        <CartesianGrid
+                          stroke="#e2e8f0"
+                          strokeDasharray="3 3"
+                          horizontal={false}
+                        />
                         <XAxis
                           type="number"
                           allowDecimals={false}
-                          tick={{ fontSize: 11 }}
+                          tick={{ fontSize: 11, fill: "#64748b" }}
                         />
                         <YAxis
                           type="category"
                           dataKey="issue_category"
                           width={84}
-                          tick={{ fontSize: 11 }}
+                          tick={{ fontSize: 11, fill: "#475569" }}
                         />
                         <Tooltip />
                         <Bar
                           dataKey="count"
                           name="Grievances"
-                          fill="#0f2342"
+                          fill="#2563eb"
                           radius={[0, 4, 4, 0]}
                         />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="text-muted text-center py-4 small">
+                  <div className="empty-state text-center py-4 small">
                     No issues recorded for this selection.
                   </div>
                 )}
@@ -323,15 +331,15 @@ export default function AnalyticsPage() {
           </div>
 
           <div className="app-card py-2 px-3">
-            <h2 className="h6 fw-bold mb-1">Ward-Level Issue Breakdown</h2>
+            <h2 className="section-title mb-1">Ward-Level Issue Breakdown</h2>
             {analytics.ward_issue_breakdown.length === 0 ? (
-              <div className="text-muted text-center py-2 small">
+              <div className="empty-state text-center py-3 small">
                 No ward breakdown available.
               </div>
             ) : (
               <div className="table-responsive">
                 <table className="table table-sm compact-table align-middle mb-0">
-                  <thead className="table-light">
+                  <thead>
                     <tr>
                       <th>Ward</th>
                       <th>Issues (Category: Count)</th>

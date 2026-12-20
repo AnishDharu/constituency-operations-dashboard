@@ -44,11 +44,14 @@ export default function LoginPage() {
 
   return (
     <div className="min-vh-100 d-flex align-items-center justify-content-center p-3">
-      <div className="app-card shadow-sm p-3 p-sm-4 w-100" style={{ maxWidth: "400px" }}>
-        <div className="text-center mb-4">
-          <h1 className="h4 fw-bold mb-1">Constituency Operations Dashboard</h1>
+      <div className="app-card login-card p-3 p-sm-4 w-100">
+        <div className="text-center mb-3">
+          <div className="sidebar-brand-mark mx-auto mb-2" aria-hidden="true">
+            CO
+          </div>
+          <h1 className="h5 fw-bold mb-1">Constituency Operations Dashboard</h1>
           <p className="text-muted small mb-0">
-            Sign in with your assigned account to continue
+            Sign in with your assigned account to manage grievances
           </p>
         </div>
 

@@ -19,9 +19,14 @@ export default function Layout() {
     <div className="app-shell d-flex flex-column flex-lg-row">
       <aside className="sidebar d-flex flex-column p-3">
         <div className="d-flex align-items-center justify-content-between mb-lg-3">
-          <div>
-            <div className="fw-bold fs-6">Constituency Ops</div>
-            <small className="text-white-50">Operations Dashboard</small>
+          <div className="d-flex align-items-center gap-2">
+            <div className="sidebar-brand-mark" aria-hidden="true">CO</div>
+            <div className="lh-sm">
+              <div className="fw-semibold fs-6 text-white">Constituency Ops</div>
+              <small className="text-white-50" style={{ fontSize: "0.72rem" }}>
+                Operations Dashboard
+              </small>
+            </div>
           </div>
           <button
             type="button"
@@ -65,9 +70,13 @@ export default function Layout() {
 
           <div className="mt-lg-auto pt-lg-3">
             {isAuthenticated ? (
-              <>
-                <div className="small text-white-50 mb-1">Signed in as</div>
-                <div className="fw-semibold text-truncate">{username}</div>
+              <div className="sidebar-user-panel">
+                <div className="small text-white-50" style={{ fontSize: "0.72rem" }}>
+                  Signed in as
+                </div>
+                <div className="fw-semibold text-truncate text-white small">
+                  {username}
+                </div>
                 <span className="badge text-bg-light text-capitalize mt-1 mb-2">
                   {role}
                 </span>
@@ -78,7 +87,7 @@ export default function Layout() {
                 >
                   Logout
                 </button>
-              </>
+              </div>
             ) : (
               <Link
                 to="/login"
@@ -88,7 +97,7 @@ export default function Layout() {
                 Login
               </Link>
             )}
-            <div className="small text-white-50 mt-2">
+            <div className="text-white-50 mt-2 text-center" style={{ fontSize: "0.7rem" }}>
               Demonstration Data Only
             </div>
           </div>

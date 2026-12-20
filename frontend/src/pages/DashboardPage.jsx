@@ -11,7 +11,7 @@ import {
 import { apiRequest } from "../services/api.js";
 
 const STATUS_COLORS = {
-  Resolved: "#198754",
+  Resolved: "#16a34a",
   Pending: "#d97706",
 };
 
@@ -70,7 +70,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="d-flex justify-content-center py-5">
-        <div className="spinner-border text-secondary" role="status">
+        <div className="spinner-border text-primary" role="status">
           <span className="visually-hidden">Loading...</span>
         </div>
       </div>
@@ -94,8 +94,10 @@ export default function DashboardPage() {
 
   if (!constituency || !analytics) {
     return (
-      <div className="app-card p-4 text-center text-muted">
-        No constituency data is available.
+      <div className="app-card p-4 text-center">
+        <div className="empty-state p-4 small">
+          No constituency data is available.
+        </div>
       </div>
     );
   }
@@ -125,49 +127,49 @@ export default function DashboardPage() {
 
       <div className="row g-2 g-md-3 mb-3">
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card p-2 px-3 h-100">
-            <div className="small text-muted">Total Voters</div>
+          <div className="app-card py-2 px-3 h-100">
+            <div className="kpi-label">Total Voters</div>
             <div className="kpi-value mt-1">
               {constituency.total_voters.toLocaleString()}
             </div>
           </div>
         </div>
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card p-2 px-3 h-100">
-            <div className="small text-muted">Total Booths</div>
+          <div className="app-card py-2 px-3 h-100">
+            <div className="kpi-label">Total Booths</div>
             <div className="kpi-value mt-1">
               {constituency.total_booths.toLocaleString()}
             </div>
           </div>
         </div>
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card p-2 px-3 h-100">
-            <div className="small text-muted">Outreach</div>
-            <div className="kpi-value mt-1">
+          <div className="app-card py-2 px-3 h-100">
+            <div className="kpi-label">Outreach</div>
+            <div className="kpi-value mt-1" style={{ color: "#2563eb" }}>
               {analytics.outreach_percentage.toFixed(2)}%
             </div>
           </div>
         </div>
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card p-2 px-3 h-100">
-            <div className="small text-muted">Total Grievances</div>
+          <div className="app-card py-2 px-3 h-100">
+            <div className="kpi-label">Total Grievances</div>
             <div className="kpi-value mt-1">
               {constituency.total_grievances}
             </div>
           </div>
         </div>
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card kpi-accent-resolved p-2 px-3 h-100">
-            <div className="small text-muted">Resolved</div>
-            <div className="kpi-value text-success mt-1">
+          <div className="app-card kpi-accent-resolved py-2 px-3 h-100">
+            <div className="kpi-label">Resolved</div>
+            <div className="kpi-value text-resolved mt-1">
               {constituency.resolved_grievances}
             </div>
           </div>
         </div>
         <div className="col-6 col-md-4 col-xl-2">
-          <div className="app-card kpi-accent-pending p-2 px-3 h-100">
-            <div className="small text-muted">Pending</div>
-            <div className="kpi-value mt-1" style={{ color: "#d97706" }}>
+          <div className="app-card kpi-accent-pending py-2 px-3 h-100">
+            <div className="kpi-label">Pending</div>
+            <div className="kpi-value text-pending mt-1">
               {constituency.pending_grievances}
             </div>
           </div>
@@ -177,7 +179,7 @@ export default function DashboardPage() {
       <div className="row g-2 g-md-3">
         <div className="col-12 col-xl-5">
           <div className="app-card p-3 h-100">
-            <h2 className="h6 fw-bold mb-2">Resolved vs Pending Grievances</h2>
+            <h2 className="section-title mb-2">Resolved vs Pending Grievances</h2>
             {hasGrievances ? (
               <div className="chart-box">
                 <ResponsiveContainer width="100%" height="100%">
@@ -197,12 +199,12 @@ export default function DashboardPage() {
                       ))}
                     </Pie>
                     <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: "0.8rem" }} />
+                    <Legend wrapperStyle={{ fontSize: "0.78rem" }} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="text-muted text-center py-4">
+              <div className="empty-state text-center py-4 small">
                 No grievances recorded yet.
               </div>
             )}
@@ -212,17 +214,17 @@ export default function DashboardPage() {
         <div className="col-12 col-xl-7">
           <div className="app-card p-3 h-100">
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-              <h2 className="h6 fw-bold mb-0">Ward Breakdown</h2>
+              <h2 className="section-title mb-0">Ward Breakdown</h2>
               <small className="text-muted">Click a ward to view analytics</small>
             </div>
             {constituency.wards.length === 0 ? (
-              <div className="text-muted text-center py-4">
+              <div className="empty-state text-center py-4 small">
                 No wards found.
               </div>
             ) : (
               <div className="table-responsive">
-                <table className="table table-sm align-middle mb-0">
-                  <thead className="table-light">
+                <table className="table table-sm compact-table align-middle mb-0">
+                  <thead>
                     <tr>
                       <th>Ward</th>
                       <th className="text-end">Voters</th>
@@ -239,9 +241,7 @@ export default function DashboardPage() {
                         className="ward-row"
                         onClick={() => navigate(`/analytics?ward_id=${ward.id}`)}
                       >
-                        <td className="fw-medium text-primary text-nowrap">
-                          {ward.name}
-                        </td>
+                        <td className="ward-link text-nowrap">{ward.name}</td>
                         <td className="text-end">
                           {ward.total_voters.toLocaleString()}
                         </td>
@@ -249,13 +249,10 @@ export default function DashboardPage() {
                         <td className="text-end">
                           {ward.outreach_percentage.toFixed(2)}%
                         </td>
-                        <td className="text-end text-success fw-medium">
+                        <td className="text-end text-resolved fw-semibold">
                           {ward.resolved_grievances}
                         </td>
-                        <td
-                          className="text-end fw-medium"
-                          style={{ color: "#d97706" }}
-                        >
+                        <td className="text-end text-pending fw-semibold">
                           {ward.pending_grievances}
                         </td>
                       </tr>
